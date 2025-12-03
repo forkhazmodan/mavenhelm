@@ -5,7 +5,7 @@
   <parent>
     <groupId>com.example.helm</groupId>
     <artifactId>helm-parent</artifactId>
-    <version>\1.\0.\1</version>
+    <version>1.0.1</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <groupId>com.example.helm.charts</groupId>
