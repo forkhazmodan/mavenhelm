@@ -1,0 +1,93 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <name>Archetype - maven.test</name>
+  <url>http://maven.apache.org</url>
+  <groupId>com.example.helm</groupId>
+  <artifactId>helm-parent</artifactId>
+  <version>1.0.1</version>
+  <packaging>pom</packaging>
+
+
+  <properties>
+    <baseroot>${project.parent}</baseroot>
+  </properties>
+
+  <modules>
+    <module>orders-chart</module>
+    <module>payments-chart</module>
+  </modules>
+
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-assembly-plugin</artifactId>
+          <version>3.8.0</version>
+          <configuration>
+            <descriptors>
+              <descriptor>../assembly/assembly.xml</descriptor>
+            </descriptors>
+            <finalName>${project.artifactId}</finalName>
+            <appendAssemblyId>false</appendAssemblyId>
+            <includeBaseDirectory>false</includeBaseDirectory>
+            <formats>
+              <format>zip</format>
+            </formats>
+
+            <!-- Take everything from the module folder except pom/target -->
+            <fileSets>
+              <fileSet>
+                <directory>${project.basedir}</directory>
+                <outputDirectory>/</outputDirectory>
+                <includes>
+                  <include>**/*</include>
+                </includes>
+                <excludes>
+                  <exclude>pom.xml</exclude>
+                  <exclude>target/**</exclude>
+                </excludes>
+              </fileSet>
+            </fileSets>
+          </configuration>
+          <executions>
+            <execution>
+              <id>make-zip</id>
+              <phase>package</phase>
+              <goals>
+                <goal>single</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <!-- Attach ZIP as the artifact -->
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>build-helper-maven-plugin</artifactId>
+          <version>3.6.0</version>
+          <executions>
+            <execution>
+              <id>attach-zip</id>
+              <phase>package</phase>
+              <goals>
+                <goal>attach-artifact</goal>
+              </goals>
+              <configuration>
+                <artifacts>
+                  <artifact>
+                    <file>${project.build.directory}/${project.artifactId}.zip</file>
+                    <type>zip</type>
+                  </artifact>
+                </artifacts>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

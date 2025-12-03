@@ -1,0 +1,31 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0
+                              https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+
+  <id>helm</id>
+
+  <formats>
+    <format>zip</format>
+  </formats>
+
+  <!-- this is where includeBaseDirectory and fileSets belong -->
+  <includeBaseDirectory>false</includeBaseDirectory>
+
+  <!-- Take everything from the module folder except pom/target -->
+  <fileSets>
+    <fileSet>
+      <directory>${project.basedir}</directory>
+      <outputDirectory>/</outputDirectory>
+      <includes>
+        <include>**/*</include>
+      </includes>
+      <excludes>
+        <exclude>pom.xml</exclude>
+        <exclude>target/**</exclude>
+        <!-- add more excludes if you need -->
+      </excludes>
+    </fileSet>
+  </fileSets>
+
+</assembly>

@@ -1,0 +1,30 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.example.helm</groupId>
+    <artifactId>helm-parent</artifactId>
+    <version>\1.\0.\1</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+  <groupId>com.example.helm.charts</groupId>
+  <artifactId>orders-chart</artifactId>
+  <name>Archetype - orders-chart</name>
+  <url>http://maven.apache.org</url>
+
+  <build>
+    <plugins>
+      <!-- Just declare the plugins; config + executions come from parent pluginManagement -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
