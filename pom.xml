@@ -6,18 +6,35 @@
   <url>http://maven.apache.org</url>
   <groupId>com.example.helm</groupId>
   <artifactId>helm-parent</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.4</version>
   <packaging>pom</packaging>
 
-
   <properties>
+    <app.version>${project.parent}</app.version>
     <baseroot>${project.parent}</baseroot>
+    <deploy.snapshot.serverURL>file://${project.basedir}/.m2/snapshot</deploy.snapshot.serverURL>
+    <deploy.snapshot.serverId>local-snapshot</deploy.snapshot.serverId>
+    <deploy.release.serverURL>file://${project.basedir}/.m2/releases</deploy.release.serverURL>
+    <deploy.release.serverId>local-release</deploy.release.serverId>
   </properties>
 
   <modules>
     <module>orders-chart</module>
     <module>payments-chart</module>
   </modules>
+
+  <distributionManagement>
+    <repository>
+      <id>${deploy.release.serverId}</id>
+      <name>Internal Releases</name>
+      <url>${deploy.release.serverURL}</url>
+    </repository>
+    <snapshotRepository>
+      <id>${deploy.snapshot.serverId}</id>
+      <name>Internal Snapshots</name>
+      <url>${deploy.snapshot.serverURL}</url>
+    </snapshotRepository>
+  </distributionManagement>
 
 
   <build>
@@ -33,25 +50,9 @@
             </descriptors>
             <finalName>${project.artifactId}</finalName>
             <appendAssemblyId>false</appendAssemblyId>
-            <includeBaseDirectory>false</includeBaseDirectory>
             <formats>
               <format>zip</format>
             </formats>
-
-            <!-- Take everything from the module folder except pom/target -->
-            <fileSets>
-              <fileSet>
-                <directory>${project.basedir}</directory>
-                <outputDirectory>/</outputDirectory>
-                <includes>
-                  <include>**/*</include>
-                </includes>
-                <excludes>
-                  <exclude>pom.xml</exclude>
-                  <exclude>target/**</exclude>
-                </excludes>
-              </fileSet>
-            </fileSets>
           </configuration>
           <executions>
             <execution>
@@ -83,6 +84,43 @@
                     <type>zip</type>
                   </artifact>
                 </artifacts>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+<!--        <plugin>-->
+<!--          <groupId>org.apache.maven.plugins</groupId>-->
+<!--          <artifactId>maven-scm-plugin</artifactId>-->
+<!--          <version>2.0.1</version>-->
+<!--          <configuration>-->
+<!--            <connectionType>developerConnection</connectionType>-->
+<!--          </configuration>-->
+<!--        </plugin>-->
+
+        <plugin>
+          <groupId>com.google.code.maven-replacer-plugin</groupId>
+          <artifactId>replacer</artifactId>
+          <version>1.5.3</version>
+          <executions>
+            <execution>
+              <phase>process-resources</phase>
+              <goals>
+                <goal>replace</goal>
+              </goals>
+              <configuration>
+                <file>${project.basedir}/Chart.yaml</file>
+                <outputFile>${project.basedir}/Chart.yaml</outputFile>
+                <replacements>
+                  <replacement>
+                    <token>appVersion:.*</token>
+                    <value>appVersion: ${app.version}</value>
+                  </replacement>
+                  <replacement>
+                    <token>version:.*</token>
+                    <value>version: ${project.version}</value>
+                  </replacement>
+                </replacements>
+                <regex>true</regex>
               </configuration>
             </execution>
           </executions>

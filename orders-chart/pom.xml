@@ -5,11 +5,12 @@
   <parent>
     <groupId>com.example.helm</groupId>
     <artifactId>helm-parent</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.4</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <groupId>com.example.helm.charts</groupId>
   <artifactId>orders-chart</artifactId>
+  <version>5.5.7</version>
   <name>Archetype - orders-chart</name>
   <url>http://maven.apache.org</url>
 
@@ -24,6 +25,11 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <groupId>com.google.code.maven-replacer-plugin</groupId>
+        <artifactId>replacer</artifactId>
       </plugin>
     </plugins>
   </build>

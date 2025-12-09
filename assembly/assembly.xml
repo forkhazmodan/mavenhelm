@@ -16,7 +16,7 @@
   <fileSets>
     <fileSet>
       <directory>${project.basedir}</directory>
-      <outputDirectory>/</outputDirectory>
+      <outputDirectory>/K8</outputDirectory>
       <includes>
         <include>**/*</include>
       </includes>
